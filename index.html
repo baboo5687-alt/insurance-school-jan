@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#04301f" />
 <title>DB손해보험 2027년 1월 보험스쿨 | 보험스쿨 3일 과정</title>
-<meta name="description" content="DB손해보험 2027년 1월 보험스쿨 3일 과정. 3일간(주말 제외) 오전 9:30~12:00 기초 입문 과정을 마치고 수료금 10만 원 지급. 원하시면 STEP 2 심화 실무 과정도 가능합니다." />
+<meta name="description" content="DB손해보험 2027년 1월 보험스쿨 3일 과정. 1월 8일(금)·11일(월)·12일(화) 오전 9:30~12:00 기초 입문 과정을 마치고 수료금 10만 원 지급. 원하시면 STEP 2 심화 실무 과정(1월 13일~26일)도 가능합니다." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -209,8 +209,17 @@
   }
   .sec-head p{margin:0;font-size:13.6px;line-height:1.65;font-weight:500;color:var(--ink-2)}
 
+  /* ── 과정 안내 포스터 ─────────────────── */
+  .sec-guide{position:relative;z-index:2;margin-top:-40px;padding:0 18px}
+  .sec-guide img{
+    width:100%;height:auto;border-radius:16px;display:block;
+    border:1px solid rgba(213,236,223,.9);
+    box-shadow:var(--shadow-lg);
+    background:#fff;
+  }
+
   /* ── STEP 1 메인 카드 ─────────────────── */
-  .sec-step1{position:relative;z-index:2;margin-top:-40px}
+  .sec-step1{position:relative;z-index:2;margin-top:18px}
   .step1-card{
     padding:22px 20px 20px;
     background:var(--paper);
@@ -297,6 +306,40 @@
     padding:5px 9px;border-radius:9px;font-size:11.6px;font-weight:700;
     color:var(--em-800);background:var(--em-50);border:1px solid #d5ecdf;
   }
+
+  /* ── 후보자 지원금 ────────────────────── */
+  .sec-support{padding-top:36px}
+  .grant-card{
+    padding:16px 15px 15px;
+    background:var(--paper);border:1px solid var(--line-2);
+    border-radius:var(--r-lg);box-shadow:var(--shadow-md);
+  }
+  .grant-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .grant-list li{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 13px;border-radius:14px;
+    background:#f6faf7;border:1px solid #dfefe6;
+  }
+  .grant-list .g-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .grant-list .g-name{font-size:14.2px;font-weight:800;letter-spacing:-0.025em;color:var(--ink);line-height:1.4}
+  .grant-list .g-cond{font-size:11.6px;font-weight:600;letter-spacing:-0.01em;color:var(--ink-2);line-height:1.45}
+  .grant-list .g-amt{flex:0 0 auto;font-size:16.5px;font-weight:800;letter-spacing:-0.04em;color:var(--em-700);white-space:nowrap}
+  .grant-list li.hot{background:linear-gradient(135deg,#fff8e6,#fdf0d2);border-color:#f0d9a8}
+  .grant-list li.hot .g-amt{color:var(--gold-deep)}
+  .grant-total{
+    margin-top:12px;padding:13px 15px;border-radius:15px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:linear-gradient(135deg,#0a7249,#06503a);color:#fff;
+    box-shadow:0 14px 26px -18px rgba(6,80,58,.85);
+  }
+  .grant-total .lbl{font-size:12px;font-weight:700;letter-spacing:-0.01em;color:#b9e8cf}
+  .grant-total .amt{font-size:19px;font-weight:800;letter-spacing:-0.04em;color:#ffe1a3;white-space:nowrap}
+  .grant-notes{list-style:none;margin:12px 2px 0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .grant-notes li{
+    position:relative;padding-left:11px;
+    font-size:11.6px;line-height:1.6;font-weight:500;letter-spacing:-0.01em;color:var(--muted);
+  }
+  .grant-notes li::before{content:"";position:absolute;left:1px;top:7px;width:4px;height:4px;border-radius:50%;background:#b9c4be}
 
   /* ── 장소 ─────────────────────────────── */
   .sec-place{padding-top:26px}
@@ -483,9 +526,6 @@
   .cta-bar .btn{padding:15px 20px;font-size:15px;box-shadow:0 16px 34px -16px rgba(6,80,58,.7)}
   @media (max-width:640px){ .cta-bar{display:block} }
 
-  @media (min-width:560px){
-    .extra-grid{grid-template-columns:1fr 1fr}
-  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none!important;animation:none!important}
@@ -514,15 +554,15 @@
     <div class="hero-inner">
       <span class="hero-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6L20 9.4l-4 4 1 6-5-2.9L7 19.4l1-6-4-4 5.4-.8z"/></svg>
-        2027년 1월 보험스쿨 3일 과정
+        2027년 1월 8·11·12일 · 보험스쿨 3일 과정
       </span>
       <h1>2027년 1월<br /><em>보험스쿨 3일</em> 과정,<br />기초부터 차근차근</h1>
-      <p class="hero-sub">2027년 1월 보험스쿨, 경력도 전공도 필요 없습니다. <strong>3일간</strong> 기초 입문 과정을 마치고 <strong>수료금 10만 원</strong>까지 받아 가세요.</p>
+      <p class="hero-sub">경력도 전공도 필요 없습니다. <strong>1월 8일(금)·11일(월)·12일(화) 3일간</strong> 기초 입문 과정을 마치고 <strong>수료금 10만 원</strong>까지 받아 가세요.</p>
 
       <ul class="hero-facts">
         <li>
           <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span>
-          일정 <b>3일</b> · 주말 제외
+          <span>일정 <b>1월 8일(금)·11일(월)·12일(화)</b> · 3일간</span>
         </li>
         <li>
           <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
@@ -545,6 +585,11 @@
     </div>
   </section>
 
+  <!-- 과정 안내 포스터 -->
+  <section class="sec-guide" aria-label="2027년 1월 교육과정 안내 포스터">
+    <img src="images/jan-2027-guide.jpg" alt="2027년 1월 DB손해보험 본부 교육과정 안내 — 스텝 1 기초 입문 과정 1월 8일(금)·11일(월)·12일(화) 3일간 오전 9:30~오후 12:00 수료금 10만 원 지급, 스텝 2 심화 실무 과정 1월 13일(수)~1월 26일(화) 오전 9:30~오후 2:30 매일 식사 제공 수료금 20만 원 지급(조기 신청 시 10만 원 추가 지급, 총 30만 원)" width="864" height="1152" loading="eager" style="width:100%;height:auto;border-radius:16px;display:block;" />
+  </section>
+
   <!-- STEP 1 메인 -->
   <section class="sec sec-step1" aria-labelledby="step1-title">
     <article class="step1-card">
@@ -557,7 +602,7 @@
       <ul class="facts">
         <li>
           <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span>
-          <span class="txt"><span class="lbl">일정</span><span class="val">3일 (주말 제외)</span></span>
+          <span class="txt"><span class="lbl">일정</span><span class="val">2027년 1월 8일(금) · 11일(월) · 12일(화) [3일간]</span></span>
         </li>
         <li>
           <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
@@ -587,6 +632,10 @@
       </div>
       <ul class="facts">
         <li>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span>
+          <span class="txt"><span class="lbl">일정</span><span class="val">2027년 1월 13일(수) ~ 1월 26일(화)</span></span>
+        </li>
+        <li>
           <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
           <span class="txt"><span class="lbl">시간</span><span class="val">오전 9:30 ~ 오후 2:30</span></span>
         </li>
@@ -606,22 +655,54 @@
       </div>
     </article>
 
-    <div class="extra-grid">
-      <div class="extra-card">
-        <span class="tag">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6L20 9.4l-4 4 1 6-5-2.9L7 19.4l1-6-4-4 5.4-.8z"/></svg>
-          추가 수료 혜택
-        </span>
-        <p>합격자 과정 <strong>5일 추가 수료</strong> 시 수료금 <span class="plus">+20만 원</span><br /><small>최대 총 60만 원</small></p>
+  </section>
+
+  <!-- 후보자 지원금 -->
+  <section class="sec sec-support" aria-labelledby="support-title">
+    <div class="sec-head">
+      <span class="sec-eyebrow">’27.1월 후보자 지원금</span>
+      <h2 id="support-title">단계별 지원금, 합격하면 20만 원</h2>
+      <p>보험스쿨부터 첫 가동·60P 달성까지, 단계를 밟을 때마다 지원금을 드려요. <strong>모두 달성하면 최대 110만 원.</strong></p>
+    </div>
+
+    <div class="grant-card">
+      <ul class="grant-list">
+        <li>
+          <span class="g-main"><span class="g-name">보험스쿨</span><span class="g-cond">수료(전일)</span></span>
+          <span class="g-amt">10만 원</span>
+        </li>
+        <li>
+          <span class="g-main"><span class="g-name">BTC 입과</span><span class="g-cond">개강 5일 중 3일 출근</span></span>
+          <span class="g-amt">10만 원</span>
+        </li>
+        <li class="hot">
+          <span class="g-main"><span class="g-name">합격</span><span class="g-cond">응시합격</span></span>
+          <span class="g-amt">20만 원</span>
+        </li>
+        <li>
+          <span class="g-main"><span class="g-name">합격자 과정 수료</span><span class="g-cond">코드/출근 5일/모동 5개</span></span>
+          <span class="g-amt">20만 원</span>
+        </li>
+        <li>
+          <span class="g-main"><span class="g-name">첫 가동</span><span class="g-cond">~2월 12일 보장성 10만 원</span></span>
+          <span class="g-amt">20만 원</span>
+        </li>
+        <li>
+          <span class="g-main"><span class="g-name">60P 달성</span><span class="g-cond">~2월 말일 수정P 60만</span></span>
+          <span class="g-amt">30만 원</span>
+        </li>
+      </ul>
+
+      <div class="grant-total">
+        <span class="lbl">단계별 모두 달성 시</span>
+        <strong class="amt">최대 110만 원</strong>
       </div>
-      <div class="extra-card">
-        <span class="tag">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-          유연한 참여
-        </span>
-        <p><strong>부분 참여 신청 가능</strong> · 개별 일정 조율 가능</p>
-        <div class="chips-row"><span>부분 참여 OK</span><span>일정 조율 OK</span></div>
-      </div>
+
+      <ul class="grant-notes">
+        <li>보험스쿨 2일 출근자 중 수료 입력자는 BTC 입과 시 전액 지급, 미입과 시 5만 원 지급</li>
+        <li>첫 가동 후 미위촉 시 지원금 미지급, 교육과정 50% 이상 미참석(미출근자) 시 지원 제외</li>
+        <li>부분 참여 신청·개별 일정 조율 가능</li>
+      </ul>
     </div>
   </section>
 
@@ -750,8 +831,8 @@
       <div><dt>사업자등록번호</dt><dd>201-81-45593</dd></div>
       <div><dt>대표</dt><dd>정종표</dd></div>
       <div><dt>사업장 주소</dt><dd>부산광역시 부산진구 중앙대로 742, 9층</dd></div>
-      <div><dt>모집 담당자</dt><dd>안지영</dd></div>
-      <div><dt>연락처</dt><dd><a href="tel:01050063890">010-5006-3890</a></dd></div>
+      <div><dt>모집 담당자</dt><dd>정회숙</dd></div>
+      <div><dt>연락처</dt><dd><a href="tel:01098685121">010-9868-5121</a></dd></div>
     </dl>
   </footer>
 </div>
@@ -914,7 +995,7 @@
       submitBtn.disabled = false;
       submitBtn.textContent = original;
       console.error(err);
-      showError('접수 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요. 계속 안 되면 010-5006-3890으로 연락 주세요.');
+      showError('접수 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요. 계속 안 되면 010-9868-5121로 연락 주세요.');
     });
   });
 
