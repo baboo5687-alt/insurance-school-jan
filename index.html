@@ -195,6 +195,23 @@
     margin:10px 0 0;font-size:11.8px;font-weight:600;color:#a9cdbb;
   }
   .hero-note svg{width:12px;height:12px;opacity:.85}
+  .hero-must{
+    display:flex;align-items:center;gap:7px;
+    margin:-12px 0 16px;padding:10px 12px;border-radius:13px;
+    font-size:12.4px;font-weight:800;letter-spacing:-0.02em;line-height:1.4;
+    color:#fff2d6;
+    background:linear-gradient(135deg, rgba(235,190,104,.24), rgba(235,190,104,.10));
+    border:1px solid rgba(255,216,143,.55);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 10px 22px -18px rgba(0,0,0,.7);
+  }
+  .hero-must .hm-tag{
+    flex:0 0 auto;padding:2px 7px;border-radius:999px;
+    font-size:10px;font-weight:800;letter-spacing:.04em;line-height:1.5;
+    color:#173a2a;background:linear-gradient(180deg,#ffe6ad,#efc66f);
+    box-shadow:0 4px 10px -6px rgba(0,0,0,.45);
+  }
+  .hero-must .hm-text{min-width:0}
+  .hero-must b{color:#ffd88f;font-weight:800}
 
   /* ── 공통 섹션 ────────────────────────── */
   .sec{padding:0 18px}
@@ -358,6 +375,47 @@
   .place .lbl{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--em-700);text-transform:uppercase;margin-bottom:2px}
   .place .nm{font-size:14.6px;font-weight:800;letter-spacing:-0.03em;line-height:1.4}
   .place .addr{font-size:12.4px;font-weight:500;color:var(--ink-2);line-height:1.55;margin-top:2px}
+
+  /* ── 사전 면담 필수 안내 ───────────────── */
+  .must-box{
+    position:relative;overflow:hidden;
+    margin:0 0 14px;padding:20px 18px 18px;border-radius:var(--r-lg);
+    color:#f2fbf6;
+    background:
+      radial-gradient(100% 80% at 100% 0%, rgba(235,190,104,.30) 0%, rgba(235,190,104,0) 60%),
+      linear-gradient(152deg,#0b7a52 0%,#06503a 54%,#04311f 100%);
+    border:1.5px solid #e2b455;
+    box-shadow:0 22px 44px -28px rgba(4,48,31,.75), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .must-box::before{
+    content:"";position:absolute;right:-54px;top:-58px;width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,216,143,.26) 0%, rgba(255,216,143,0) 70%);
+    pointer-events:none;
+  }
+  .must-box > *{position:relative}
+  .must-badge{
+    display:inline-flex;align-items:center;gap:5px;margin-bottom:11px;
+    padding:5px 11px;border-radius:999px;
+    font-size:11.5px;font-weight:800;letter-spacing:.08em;line-height:1.4;color:#173a2a;
+    background:linear-gradient(180deg,#ffe6ad,#efc66f);
+    box-shadow:0 6px 16px -10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .must-badge svg{width:12px;height:12px}
+  .must-title{
+    display:block;margin:0 0 11px;
+    font-size:clamp(23px,6.9vw,29px);line-height:1.28;font-weight:800;letter-spacing:-0.04em;
+    color:#fff;word-break:keep-all;
+  }
+  .must-title em{font-style:normal;color:#ffd88f}
+  .must-sub{
+    margin:0;padding-top:11px;border-top:1px dashed rgba(255,216,143,.42);
+    font-size:clamp(13px,3.75vw,14.4px);line-height:1.66;font-weight:600;letter-spacing:-0.02em;color:#c6e6d5;
+  }
+  .must-sub b{
+    display:inline-block;padding:1px 7px;border-radius:7px;font-weight:800;color:#173a2a;
+    background:linear-gradient(180deg,#ffe6ad,#efc66f);
+  }
+  .must-sub span{display:inline-block;margin-top:2px;font-size:0.94em;color:#a9cdbb}
 
   /* ── 신청 폼 ──────────────────────────── */
   .sec-apply{padding-top:38px;padding-bottom:14px;scroll-margin-top:calc(var(--head-h) + 8px)}
@@ -574,6 +632,11 @@
         </li>
       </ul>
 
+      <div class="hero-must" role="note">
+        <span class="hm-tag">필수</span>
+        <span class="hm-text">보험스쿨 전 지점장님 <b>사전 면담 필수</b> · 일정 조율 가능</span>
+      </div>
+
       <a class="btn btn-gold" href="#apply">
         간편 상담 신청하기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -722,6 +785,15 @@
       <span class="sec-eyebrow">Application</span>
       <h2 id="apply-title">간편 상담 신청</h2>
       <p>아래 내용만 남겨 주시면 담당자가 확인 후 편한 시간에 연락드려요.</p>
+    </div>
+
+    <div class="must-box" role="note" aria-label="필수 안내">
+      <span class="must-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.6v.01"/></svg>
+        필수 안내
+      </span>
+      <strong class="must-title">보험스쿨 전 지점장님<br /><em>사전 면담 필수</em></strong>
+      <p class="must-sub">사전 면담 일정은 <b>개별 조율 가능</b>합니다.<br /><span>편한 날짜·시간으로 편하게 맞춰 드려요!</span></p>
     </div>
 
     <div class="form-card">
